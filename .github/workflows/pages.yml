@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -28,10 +29,39 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages
           path: .
+
+      # The upload can finish before the artifact appears in the REST API.
+      - name: Wait for Pages artifact visibility
+        uses: actions/github-script@v8
+        with:
+          script: |
+            for (let attempt = 1; attempt <= 12; attempt++) {
+              const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+                ...context.repo,
+                run_id: context.runId,
+                name: 'github-pages',
+              });
+              const artifacts = data.artifacts.filter(artifact => !artifact.expired);
+              if (artifacts.length === 1) {
+                core.info(`Pages artifact ${artifacts[0].id} is ready.`);
+                return;
+              }
+              if (artifacts.length > 1) {
+                throw new Error('Multiple github-pages artifacts found for this run.');
+              }
+              if (attempt < 12) {
+                core.info(`Pages artifact is not visible yet (${attempt}/12); retrying in 5 seconds.`);
+                await new Promise(resolve => setTimeout(resolve, 5000));
+              }
+            }
+            throw new Error('The github-pages artifact did not become visible within 60 seconds.');
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
