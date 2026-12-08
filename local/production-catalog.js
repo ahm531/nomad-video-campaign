@@ -16,7 +16,15 @@ const VIDEO_CATALOG=[
   ['15','NOMAD data for AI-driven materials discovery','users-nomad-data-for-ai-driven-materials-discovery.html','users-nomad-data-for-ai-driven-materials-discovery.js','NOMAD Central','Researcher story'],
   ['16','Connecting samples, experiments, and data','users-connecting-samples-experiments-data.html','users-connecting-samples-experiments-data.js','NOMAD Oasis','Researcher story'],
   ['17','Bringing photovoltaics data together','users-bringing-photovoltaics-data-together.html','users-bringing-photovoltaics-data-together.js','NOMAD Oasis','Researcher story'],
-  ['18','Incorporating data literacy in lab courses','users-incorporating-data-literacy-in-lab-courses.html','users-incorporating-data-literacy-in-lab-courses.js','NOMAD Oasis','Researcher story']
+  ['18','Incorporating data literacy in lab courses','users-incorporating-data-literacy-in-lab-courses.html','users-incorporating-data-literacy-in-lab-courses.js','NOMAD Oasis','Researcher story'],
+  ['19','Bringing NOMAD into Research Practice - Michael Krieger','pi-bringing-nomad-into-research-practice.html','pi-bringing-nomad-into-research-practice.js','TBC','PI statement'],
+  ['20','Building the NOMAD Digital Infrastructure - Erwin Laure','pi-building-nomad-digital-infrastructure.html','pi-building-nomad-digital-infrastructure.js','','PI statement'],
+  ['21','Making Materials Data Interoperable - Luca Ghiringhelli','pi-making-materials-data-interoperable.html','pi-making-materials-data-interoperable.js','','PI statement'],
+  ['22','Towards Reproducible Materials Synthesis - Martin Albrecht','pi-towards-reproducible-materials-synthesis.html','pi-towards-reproducible-materials-synthesis.js','','PI statement'],
+  ['23','Connecting Computational Materials Data - Silvana Botti','pi-connecting-computational-materials-data.html','pi-connecting-computational-materials-data.js','','PI statement'],
+  ['24','Structuring Experimental Materials Data - Heiko Weber','pi-structuring-experimental-materials-data.html','pi-structuring-experimental-materials-data.js','','PI statement'],
+  ['25','Enabling Data-Driven Materials Science - Milica Todorovic','pi-enabling-data-driven-materials-science.html','pi-enabling-data-driven-materials-science.js','','PI statement'],
+  ['26','Building a FAIR Data Ecosystem for Materials Science and beyond - Claudia Draxl','pi-building-fair-data-ecosystem.html','pi-building-fair-data-ecosystem.js','','PI statement']
 ].map(([number,title,page,script,product,category])=>({number,title,page,script,product,category}));
 
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -145,7 +153,7 @@ async function initializeHomepageMetadata(){
     const source=await fetch(`./${video.script}`,{cache:'no-store'}).then(response=>response.text());
     const total=Number(source.match(/const\s+totalRuntime\s*=\s*(\d+)/)?.[1]);
     const rawMatch=source.match(/const\s+raw\s*=\s*(\[[\s\S]*?\]);[\s\S]*?const\s+scenes/);
-    if(!cards[index]||!total||!rawMatch)return;
+    if(!cards[index]||cards[index].dataset.planningPending==='true'||!total||!rawMatch)return;
     const sceneCount=Function(`"use strict";return (${rawMatch[1]})`)().length+1;
     const metadata=cards[index].querySelectorAll('.video-meta span');
     metadata[0].textContent=`${sceneCount} scenes`;
