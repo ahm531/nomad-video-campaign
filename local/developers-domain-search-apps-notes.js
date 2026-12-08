@@ -11,6 +11,7 @@ function renderDomainSearchShotDetails(shots) {
         <dl>
           <div><dt>LOCATION</dt><dd>${shot.location}</dd></div>
           <div><dt>ACTORS</dt><dd>${shot.actors.join(', ')}</dd></div>
+          ${shot.note ? `<div class="shot-note"><dt>PRODUCTION</dt><dd>${shot.note}</dd></div>` : ''}
         </dl>
       </div>
     </article>
@@ -18,9 +19,11 @@ function renderDomainSearchShotDetails(shots) {
 }
 
 function syncDomainSearchShotDetails() {
-  if (scenes[active]?.id === 2) {
-    renderDomainSearchShotDetails(scene2Shots);
+  if (scenes[active]?.id === 1) {
+    renderDomainSearchShotDetails(scene1Shots);
     domainSearchShotList.hidden = false;
+  } else {
+    domainSearchShotList.hidden = true;
   }
 }
 
