@@ -11,7 +11,48 @@ const closingCards = {
   'developers-extending-nomad-plugins.html': { product: 'oasis', speaker: 'Hampus Näsström', image: 'speaker-hampus-naesstroem-camera.png' },
   'developers-synthesis-eln-data-modeling.html': { product: 'oasis', speaker: 'Sarthak Kapoor', image: 'speaker-sarthak-kapoor-camera.png' },
   'developers-setting-up-oasis.html': { product: 'oasis', speaker: 'Martin Kuban' },
-  'developers-production-ready-oasis.html': { product: 'oasis', speaker: 'Joseph Rudzinski' }
+  'developers-production-ready-oasis.html': { product: 'oasis', speaker: 'Joseph Rudzinski' },
+  'pi-building-fair-data-ecosystem.html': {
+    speaker: 'Claudia Draxl',
+    panelImage: 'pi-bringing-nomad-into-research-practice-scene-04-information-card.png',
+    panelAlt: 'NOMAD: From research data to shared knowledge. Website and Discord QR codes.'
+  },
+  'pi-enabling-data-driven-materials-science.html': {
+    speaker: 'Milica Todorovic',
+    panelImage: 'pi-bringing-nomad-into-research-practice-scene-04-information-card.png',
+    panelAlt: 'NOMAD: From research data to shared knowledge. Website and Discord QR codes.'
+  },
+  'pi-structuring-experimental-materials-data.html': {
+    speaker: 'Heiko Weber',
+    panelImage: 'pi-bringing-nomad-into-research-practice-scene-04-information-card.png',
+    panelAlt: 'NOMAD: From research data to shared knowledge. Website and Discord QR codes.'
+  },
+  'pi-connecting-computational-materials-data.html': {
+    speaker: 'Silvana Botti',
+    panelImage: 'pi-bringing-nomad-into-research-practice-scene-04-information-card.png',
+    panelAlt: 'NOMAD: From research data to shared knowledge. Website and Discord QR codes.'
+  },
+  'pi-towards-reproducible-materials-synthesis.html': {
+    speaker: 'Martin Albrecht',
+    panelImage: 'pi-bringing-nomad-into-research-practice-scene-04-information-card.png',
+    panelAlt: 'NOMAD: From research data to shared knowledge. Website and Discord QR codes.'
+  },
+  'pi-making-materials-data-interoperable.html': {
+    speaker: 'Luca Ghiringhelli',
+    panelImage: 'pi-bringing-nomad-into-research-practice-scene-04-information-card.png',
+    panelAlt: 'NOMAD: From research data to shared knowledge. Website and Discord QR codes.'
+  },
+  'pi-building-nomad-digital-infrastructure.html': {
+    speaker: 'Erwin Laure',
+    panelImage: 'pi-bringing-nomad-into-research-practice-scene-04-information-card.png',
+    panelAlt: 'NOMAD: From research data to shared knowledge. Website and Discord QR codes.'
+  },
+  'pi-bringing-nomad-into-research-practice.html': {
+    speaker: 'Michael Krieger',
+    image: 'pi-bringing-nomad-into-research-practice-scene-03-camera-reference.png',
+    panelImage: 'pi-bringing-nomad-into-research-practice-scene-04-information-card.png',
+    panelAlt: 'NOMAD: From research data to shared knowledge. Website and Discord QR codes.'
+  }
 };
 
 const pageName = location.pathname.split('/').pop() || 'index.html';
@@ -33,7 +74,9 @@ if (closingCard) {
     : `<div class="end-card-speaker-placeholder"><strong>${closingCard.speaker}</strong><span>Speaker image pending</span></div>`;
 
   endCard.querySelector('.end-card-speaker').innerHTML = speakerMarkup;
-  endCard.querySelector('.end-card-message').innerHTML = `
+  endCard.querySelector('.end-card-message').innerHTML = closingCard.panelImage
+    ? `<img class="closing-information-card" src="../public/${closingCard.panelImage}" alt="${closingCard.panelAlt}">`
+    : `
     <img class="closing-logo ${closingCard.product === 'oasis' ? 'oasis-closing-logo' : ''}" src="../public/${logo}" alt="${logoAlt}">
     <h3>${statement}</h3>
     <div class="developed-by"><span>Developed by</span><img src="../public/brand-fairmat-with-text.png" alt="FAIRmat"></div>`;

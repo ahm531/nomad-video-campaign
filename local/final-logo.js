@@ -41,7 +41,15 @@ const footageVideoNumbers = {
   'developers-synthesis-eln-data-modeling.html':'11','developers-setting-up-oasis.html':'12',
   'developers-production-ready-oasis.html':'13','users-from-calculations-to-published-datasets.html':'14',
   'users-nomad-data-for-ai-driven-materials-discovery.html':'15','users-connecting-samples-experiments-data.html':'16',
-  'users-bringing-photovoltaics-data-together.html':'17','users-incorporating-data-literacy-in-lab-courses.html':'18'
+  'users-bringing-photovoltaics-data-together.html':'17','users-incorporating-data-literacy-in-lab-courses.html':'18',
+  'pi-bringing-nomad-into-research-practice.html':'19',
+  'pi-building-nomad-digital-infrastructure.html':'20',
+  'pi-making-materials-data-interoperable.html':'21',
+  'pi-towards-reproducible-materials-synthesis.html':'22',
+  'pi-connecting-computational-materials-data.html':'23',
+  'pi-structuring-experimental-materials-data.html':'24',
+  'pi-enabling-data-driven-materials-science.html':'25',
+  'pi-building-fair-data-ecosystem.html':'26'
 };
 
 const footagePageName = location.pathname.split('/').pop() || 'central.html';

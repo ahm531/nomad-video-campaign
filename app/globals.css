@@ -59,7 +59,7 @@
 
 /* Production status badges alongside each video's metadata. */
 .video-meta .video-status{font-weight:600;border-radius:3px}
-.video-meta .status-draft{color:#b6c0cd;border-color:#536071;background:rgba(182,192,205,.08)}
+.video-meta .status-draft,.video-meta .status-planned{color:#b6c0cd;border-color:#536071;background:rgba(182,192,205,.08)}
 .video-meta .status-ready-for-review{color:#7dd3fc;border-color:#35647b;background:rgba(125,211,252,.08)}
 .video-meta .status-under-review{color:#c4b5fd;border-color:#66578b;background:rgba(196,181,253,.08)}
 .video-meta .status-revisions-requested,.video-meta .status-under-revision{color:#fcd34d;border-color:#7c672a;background:rgba(252,211,77,.08)}
@@ -67,3 +67,18 @@
 .video-meta .status-approved{color:#bef264;border-color:#58752d;background:rgba(190,242,100,.08)}
 .video-meta .status-delivered{color:#6ee7b7;border-color:#35745c;background:rgba(110,231,183,.08)}
 .video-meta .status-cancelled{color:#f87171;border-color:#874242;background:rgba(248,113,113,.08)}
+
+/* Campaign library filters. */
+.library-filters{margin:0 0 22px;padding:18px;border:1px solid #303946;background:#111720}
+.library-filter-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.library-filter-fields label{display:flex;flex-direction:column;gap:8px;min-width:0}
+.library-filter-fields label>span{color:#8994a3;font:600 9px var(--font-geist-mono);letter-spacing:.1em;text-transform:uppercase}
+.library-filter-fields select{width:100%;min-width:0;min-height:40px;border:1px solid #34404d;border-radius:3px;padding:0 10px;background:#0d1218;color:#dce2ea;font:12px var(--font-geist-sans),sans-serif;color-scheme:dark}
+.library-filter-fields select:focus-visible,.library-filter-summary button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.library-filter-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.library-filter-summary>span{color:#8994a3;font:10px var(--font-geist-mono)}
+.library-filter-summary button{min-height:32px;border:1px solid #465261;border-radius:3px;padding:5px 10px;background:transparent;color:var(--lime);font:11px var(--font-geist-sans),sans-serif;cursor:pointer}
+.library-filter-summary button:disabled{opacity:.4;cursor:default}
+.library-empty{margin:0;padding:36px 18px;border:1px solid #303946;color:#8994a3;text-align:center;line-height:1.6}
+.campaign-home .video-card[hidden],.library-filters[hidden],.library-empty[hidden]{display:none}
+@media(max-width:760px){.library-filter-fields{grid-template-columns:1fr;gap:14px}.library-filters{padding:16px}}
